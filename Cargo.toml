@@ -15,7 +15,7 @@ tower-http = { version = "0.6", features = ["compression-gzip"] }
 
 [dev-dependencies]
 http-body-util = "0.1"
-scraper = "0.24"
+scraper = "0.29"
 tempfile = "3"
 tower = { version = "0.5", features = ["util"] }
 
