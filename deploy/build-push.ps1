@@ -7,7 +7,9 @@ param(
 
 # Build image DI PC LOKAL (linux/amd64) lalu push ke GHCR.
 # EasyPanel hanya pull image - JANGAN build di server.
-$ErrorActionPreference = "Stop"
+# Catatan: jangan pakai $ErrorActionPreference="Stop" karena Docker menulis progres ke stderr
+# dan PowerShell 5.1 menganggapnya error; kegagalan tetap ditangani lewat cek $LASTEXITCODE.
+$ErrorActionPreference = "Continue"
 $root = Split-Path -Parent $PSScriptRoot
 Push-Location $root
 try {
