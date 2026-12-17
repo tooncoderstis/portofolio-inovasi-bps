@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Ringkasan Inovasi — {{ config.title }}{% endblock %}
+{% block description %}Ringkasan tiga inovasi BPS Kabupaten Bengkulu Tengah: Simdasi KCDA, DatVisualizer, dan PSS Bengkulu Tengah.{% endblock %}
+
+{% block body_class %}page-ringkasan{% endblock %}
+
+{% block content %}
+{% set inovasi = get_section(path="inovasi/_index.md") %}
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Beranda</a></li>
+        <li aria-current="page">Inovasi</li>
+      </ol>
+    </nav>
+    <p class="eyebrow">Ringkasan inovasi</p>
+    <h1 class="display display-sm">Tiga inovasi, <em>satu tarikan napas.</em></h1>
+    <p class="page-lead">Pilih kartu untuk melihat cerita lengkapnya — atau langsung buka aplikasinya. Setiap kartu mengarah ke halaman detail inovasi.</p>
+  </div>
+</section>
+
+<section class="banner-section">
+  <div class="container banner-list">
+    {% for p in inovasi.pages %}
+    <article class="inovasi-banner" data-accent="{{ p.extra.accent }}" data-num="{{ p.extra.number }}">
+      <div class="banner-copy">
+        <div class="banner-meta">
+          <span class="banner-num">{{ p.extra.number }}</span>
+          <span class="banner-kicker">{{ p.extra.kicker }}</span>
+        </div>
+        <h2 class="banner-title"><a class="banner-link" href="{{ p.path }}">{{ p.title }}</a></h2>
+        <p class="banner-tagline">{{ p.extra.card_tagline }}</p>
+        <ul class="banner-points">
+          {% for h in p.extra.highlights %}
+          <li>{{ h }}</li>
+          {% endfor %}
+        </ul>
+        <div class="banner-actions">
+          <a class="banner-more" href="{{ p.path }}">Lihat detail <span aria-hidden="true">→</span></a>
+          <a class="banner-app" href="{{ p.extra.app_url }}" target="_blank" rel="noopener">Buka aplikasi <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="banner-visual" aria-hidden="true">
+        <span class="frame frame-banner">
+          <span class="frame-bar"><i></i><i></i><i></i><span>{{ p.extra.app_label }}</span></span>
+          <img src="/{{ p.extra.primary_image }}" alt="" width="1600" height="900" loading="eager" decoding="async">
+        </span>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section section-listfoot">
+  <div class="container list-foot">
+    <div>
+      <p class="eyebrow">Navigasi</p>
+      <h2 class="h2 h2-sm">Mau membaca dari awal?</h2>
+      <p>Kembali ke beranda untuk melihat bagaimana ketiga inovasi terhubung, atau buka langsung aplikasi yang ingin Anda jelajahi.</p>
+    </div>
+    <div class="list-foot-actions">
+      <a class="btn btn-primary" href="/"><span aria-hidden="true">←</span> Kembali ke beranda</a>
+      <div class="app-chips" aria-label="Tautan aplikasi">
+        {% for p in inovasi.pages %}
+        <a class="app-chip" data-accent="{{ p.extra.accent }}" href="{{ p.extra.app_url }}" target="_blank" rel="noopener">{{ p.title }} <span aria-hidden="true">↗</span></a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

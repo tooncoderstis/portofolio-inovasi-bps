@@ -1,0 +1,16 @@
+base_url = "https://m-inovasi-bps.hgteop.easypanel.host"
+title = "Portofolio Inovasi BPS Bengkulu Tengah"
+description = "Tiga inovasi digital untuk pembinaan statistik sektoral yang lebih bermakna di Kabupaten Bengkulu Tengah: Simdasi KCDA, DatVisualizer, dan PSS Bengkulu Tengah."
+default_language = "id"
+generate_feeds = false
+build_search_index = false
+minify_html = true
+
+[markdown]
+smart_punctuation = true
+
+[extra]
+instansi = "BPS Kabupaten Bengkulu Tengah"
+singkatan = "BPS Bengkulu Tengah"
+tahun = "2026"
+tagline = "Tiga inovasi digital untuk pembinaan statistik sektoral yang lebih bermakna."

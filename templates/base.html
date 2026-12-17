@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock %}">
+  <meta name="theme-color" content="#12261f">
+  <meta name="generator" content="Zola">
+  <link rel="canonical" href="{{ current_url | default(value=config.base_url) }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="{{ config.title }}">
+  <meta property="og:title" content="{% block og_title %}{{ config.title }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ config.description }}{% endblock %}">
+  <meta property="og:image" content="{% block og_image %}{{ config.base_url }}/screenshoot/simdasi-kcda-1-narasi-filter-kecamatan-dan-tahun.png{% endblock %}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=0.1.0">
+  <script src="/js/main.js?v=0.1.0" defer></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Portofolio Inovasi BPS Bengkulu Tengah — beranda">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#12261f"/>
+          <rect x="9" y="21" width="5" height="10" rx="1.6" fill="#f2b33d"/>
+          <rect x="17.5" y="15" width="5" height="16" rx="1.6" fill="#f08a3c"/>
+          <rect x="26" y="9" width="5" height="22" rx="1.6" fill="#3fb39a"/>
+        </svg>
+        <span class="brand-text">
+          <strong>Inovasi BPS</strong>
+          <span>Bengkulu Tengah</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a class="nav-link{% if current_path == '/' %} is-active{% endif %}" href="/"{% if current_path == '/' %} aria-current="page"{% endif %}>Beranda</a>
+        <details class="nav-drop">
+          <summary class="nav-link{% if current_path != '/' %} is-active{% endif %}">
+            Inovasi
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="nav-drop-menu">
+            <a class="nav-drop-item nav-drop-all" href="/inovasi/">
+              <span class="nav-drop-num">✦</span>
+              <span><strong>Ringkasan inovasi</strong><small>Lihat ketiganya sekilas</small></span>
+            </a>
+            {% set nav_inovasi = get_section(path="inovasi/_index.md") %}
+            {% for p in nav_inovasi.pages %}
+            <a class="nav-drop-item" href="{{ p.path }}" data-accent="{{ p.extra.accent }}"{% if current_path == p.path %} aria-current="page"{% endif %}>
+              <span class="nav-drop-num">{{ p.extra.number }}</span>
+              <span><strong>{{ p.title }}</strong><small>{{ p.extra.kicker }}</small></span>
+            </a>
+            {% endfor %}
+          </div>
+        </details>
+        <a class="nav-cta" href="/inovasi/">Lihat 3 inovasi <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="/" aria-label="Beranda Portofolio Inovasi BPS Bengkulu Tengah">
+          <svg class="brand-mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+            <rect width="40" height="40" rx="12" fill="#f6f1e7"/>
+            <rect x="9" y="21" width="5" height="10" rx="1.6" fill="#b45309"/>
+            <rect x="17.5" y="15" width="5" height="16" rx="1.6" fill="#c2410c"/>
+            <rect x="26" y="9" width="5" height="22" rx="1.6" fill="#0f766e"/>
+          </svg>
+          <span class="brand-text">
+            <strong>Inovasi BPS</strong>
+            <span>Bengkulu Tengah</span>
+          </span>
+        </a>
+        <p>Etalase tiga inovasi digital untuk pembinaan statistik sektoral yang lebih bermakna di Kabupaten Bengkulu Tengah.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Navigasi halaman">
+        <h2>Halaman</h2>
+        <a href="/">Beranda</a>
+        <a href="/inovasi/">Ringkasan inovasi</a>
+        {% set footer_inovasi = get_section(path="inovasi/_index.md") %}
+        {% for p in footer_inovasi.pages %}
+        <a href="{{ p.path }}">{{ p.title }}</a>
+        {% endfor %}
+      </nav>
+
+      <div class="footer-col">
+        <h2>Aplikasi</h2>
+        {% set app_inovasi = get_section(path="inovasi/_index.md") %}
+        {% for p in app_inovasi.pages %}
+        <a href="{{ p.extra.app_url }}" target="_blank" rel="noopener">Buka {{ p.title }} <span aria-hidden="true">↗</span></a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© {{ config.extra.tahun }} {{ config.extra.instansi }} · Portofolio Inovasi</span>
+      <span>Dibangun dengan Zola &amp; Rust</span>
+    </div>
+  </footer>
+</body>
+</html>

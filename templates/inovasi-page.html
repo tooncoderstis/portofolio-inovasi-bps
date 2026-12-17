@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock %}
+{% block description %}{{ page.extra.summary }}{% endblock %}
+{% block og_title %}{{ page.title }} — {{ config.title }}{% endblock %}
+{% block og_description %}{{ page.extra.summary }}{% endblock %}
+{% block og_image %}{{ config.base_url }}/{{ page.extra.primary_image }}{% endblock %}
+{% block body_class %}page-detail{% endblock %}
+
+{% block content %}
+{% set accent = page.extra.accent %}
+<div class="detail" data-accent="{{ accent }}">
+  <section class="detail-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Beranda</a></li>
+          <li><a href="/inovasi/">Inovasi</a></li>
+          <li aria-current="page">{{ page.title }}</li>
+        </ol>
+      </nav>
+
+      <div class="detail-hero-grid">
+        <div class="detail-copy">
+          <p class="eyebrow">Inovasi {{ page.extra.number }} · {{ page.extra.kicker }}</p>
+          <h1 class="display">{{ page.title }}</h1>
+          <p class="detail-tagline">{{ page.extra.tagline }}</p>
+          <p class="lead">{{ page.extra.summary }}</p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="{{ page.extra.app_url }}" target="_blank" rel="noopener">{{ page.extra.app_cta }} <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="/inovasi/"><span aria-hidden="true">←</span> Semua inovasi</a>
+          </div>
+          <p class="app-url"><span class="app-url-dot" aria-hidden="true"></span>{{ page.extra.app_label }}</p>
+          <dl class="detail-meta">
+            {% for m in page.extra.meta %}
+            <div><dt>{{ m.label }}</dt><dd>{{ m.value }}</dd></div>
+            {% endfor %}
+          </dl>
+        </div>
+
+        <div class="detail-visual">
+          <span class="frame frame-hero">
+            <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{ page.extra.app_label }}</span></span>
+            <img src="/{{ page.extra.primary_image }}" alt="{{ page.extra.primary_alt }}" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async">
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-quick">
+    <div class="container">
+      <header class="section-head section-head-left">
+        <p class="eyebrow">Sekilas</p>
+        <h2 class="h2 h2-sm">Masalah, solusi, dan manfaatnya.</h2>
+      </header>
+      <div class="quick-grid">
+        <article class="quick-card">
+          <span class="quick-label">Masalah</span>
+          <p>{{ page.extra.problem }}</p>
+        </article>
+        <article class="quick-card quick-card-accent">
+          <span class="quick-label">Solusi</span>
+          <p>{{ page.extra.solution }}</p>
+        </article>
+        <article class="quick-card">
+          <span class="quick-label">Manfaat</span>
+          <p>{{ page.extra.benefit }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-features">
+    <div class="container">
+      <header class="section-head section-head-left">
+        <p class="eyebrow">Fitur unggulan</p>
+        <h2 class="h2 h2-sm">Yang membuat {{ page.title }} bekerja.</h2>
+      </header>
+      <div class="feature-grid">
+        {% for f in page.extra.features %}
+        <article class="feature-card">
+          <span class="feature-num" aria-hidden="true">{{ loop.index }}</span>
+          <h3>{{ f.title }}</h3>
+          <p>{{ f.description }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {% if page.extra.workflow %}
+  <section class="section section-flow">
+    <div class="container">
+      <header class="section-head section-head-left">
+        <p class="eyebrow">Cara kerjanya</p>
+        <h2 class="h2 h2-sm">Dari mulai hingga selesai.</h2>
+      </header>
+      <ol class="flow-list">
+        {% for step in page.extra.workflow %}
+        <li class="flow-step">
+          <span class="flow-num" aria-hidden="true">{{ loop.index }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="section section-gallery" id="galeri">
+    <div class="container">
+      <header class="section-head section-head-left">
+        <p class="eyebrow">Galeri tampilan</p>
+        <h2 class="h2 h2-sm">Lihat langsung dari aplikasinya.</h2>
+        <p class="section-lead">Klik gambar untuk memperbesarnya. Gunakan tombol panah kiri dan kanan untuk berpindah gambar.</p>
+      </header>
+      <div class="gallery-grid{% if page.extra.screenshots | length == 2 %} gallery-grid-2{% endif %}">
+        {% for shot in page.extra.screenshots %}
+        <figure class="shot">
+          <a class="shot-media" href="/{{ shot.src }}" data-lightbox data-caption="{{ shot.caption }}" data-alt="{{ shot.alt }}" aria-label="Perbesar gambar: {{ shot.caption }}">
+            <span class="shot-zoom" aria-hidden="true">Perbesar ⤢</span>
+            <img src="/{{ shot.src }}" alt="{{ shot.alt }}" width="1600" height="900" loading="lazy" decoding="async">
+          </a>
+          <figcaption>
+            <span class="shot-index">{{ page.extra.number }}.{{ loop.index }}</span>
+            <span>{{ shot.caption }}</span>
+          </figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-story">
+    <div class="container story">
+      <header class="section-head section-head-left story-head">
+        <p class="eyebrow">Selengkapnya</p>
+        <h2 class="h2">Cerita di balik {{ page.title }}.</h2>
+      </header>
+      {% for sec in page.extra.sections %}
+      <section class="story-block">
+        <div class="story-side">
+          <span class="story-index" aria-hidden="true">{{ loop.index }}</span>
+          <h3>{{ sec.heading }}</h3>
+        </div>
+        <div class="story-body">
+          {% for para in sec.paragraphs %}
+          <p>{{ para }}</p>
+          {% endfor %}
+          {% if sec.bullets %}
+          <ul>
+            {% for b in sec.bullets %}<li>{{ b }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+      </section>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="section section-cta">
+    <div class="container">
+      <div class="cta-band cta-band-accent">
+        <div>
+          <p class="eyebrow eyebrow-light">Coba langsung</p>
+          <h2 class="h2">Siap melihat {{ page.title }} bekerja?</h2>
+          <p>Buka aplikasinya di tab baru, atau lanjutkan menjelajahi inovasi lainnya.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-light" href="{{ page.extra.app_url }}" target="_blank" rel="noopener">{{ page.extra.app_cta }} <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-outline-light" href="/">Kembali ke beranda</a>
+        </div>
+      </div>
+
+      <nav class="pager" aria-label="Navigasi antar-inovasi">
+        {% if page.lower %}
+        <a class="pager-card" href="{{ page.lower.path }}" data-accent="{{ page.lower.extra.accent }}">
+          <span class="pager-dir"><span aria-hidden="true">←</span> Inovasi sebelumnya</span>
+          <strong>{{ page.lower.title }}</strong>
+          <small>{{ page.lower.extra.kicker }}</small>
+        </a>
+        {% else %}
+        <a class="pager-card pager-home" href="/inovasi/">
+          <span class="pager-dir"><span aria-hidden="true">←</span> Ringkasan</span>
+          <strong>Semua inovasi</strong>
+          <small>Lihat ketiganya sekilas</small>
+        </a>
+        {% endif %}
+
+        <a class="pager-center" href="/inovasi/">Semua inovasi</a>
+
+        {% if page.higher %}
+        <a class="pager-card pager-next" href="{{ page.higher.path }}" data-accent="{{ page.higher.extra.accent }}">
+          <span class="pager-dir">Inovasi berikutnya <span aria-hidden="true">→</span></span>
+          <strong>{{ page.higher.title }}</strong>
+          <small>{{ page.higher.extra.kicker }}</small>
+        </a>
+        {% else %}
+        <a class="pager-card pager-next pager-home" href="/">
+          <span class="pager-dir">Selesai menjelajah <span aria-hidden="true">→</span></span>
+          <strong>Kembali ke beranda</strong>
+          <small>Lihat gambaran besarnya</small>
+        </a>
+        {% endif %}
+      </nav>
+    </div>
+  </section>
+</div>
+{% endblock %}

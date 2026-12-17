@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Halaman tidak ditemukan — {{ config.title }}{% endblock %}
+
+{% block content %}
+<section class="section error-page">
+  <div class="container error-inner">
+    <p class="eyebrow">Kesalahan 404</p>
+    <p class="error-code" aria-hidden="true">404</p>
+    <h1 class="display display-sm">Halaman yang Anda cari <em>tidak ada.</em></h1>
+    <p class="page-lead">Mungkin tautannya berubah atau salah ketik. Mari kembali ke jalur yang benar.</p>
+    <div class="hero-actions error-actions">
+      <a class="btn btn-primary" href="/">Kembali ke beranda</a>
+      <a class="btn btn-ghost" href="/inovasi/">Lihat ringkasan inovasi <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+{% endblock %}

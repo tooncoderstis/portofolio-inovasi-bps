@@ -1,0 +1,34 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Zola build output & tooling lokal
+/public/
+.tools/
+.xwin-cache/
+
+# Arsip screenshot asli dari pengguna (situs memakai salinan di static/screenshoot/)
+/src/
+
+# Dependencies
+node_modules/
+
+# Environment & secrets (JANGAN commit)
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Logs & runtime
+*.log
+tmp/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Playwright / scratch
+.playwright-mcp/
