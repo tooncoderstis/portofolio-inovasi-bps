@@ -1,0 +1,8 @@
+# Architecture Decision Records (ADR)
+
+Setiap keputusan teknis penting dicatat di sini agar dapat ditelusuri. Format mengikuti template [`0000-template.md`](0000-template.md).
+
+| ADR | Judul | Status | Tanggal |
+|---|---|---|---|
+| [0001](0001-zola-static-site.md) | Situs statis dengan Zola (SSG Rust) | Diterima | 2026-12-18 |
+| [0002](0002-server-rust-axum-dan-deploy-easypanel.md) | Server Rust Axum tanpa nginx & deploy EasyPanel via GHCR | Diterima | 2026-12-18 |

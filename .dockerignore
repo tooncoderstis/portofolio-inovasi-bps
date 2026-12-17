@@ -1,0 +1,17 @@
+.git
+.github
+.gitignore
+.gitattributes
+.env
+.env.*
+!.env.example
+.tools
+.playwright-mcp
+target
+public
+src/screenshoot
+node_modules
+docs
+*.log
+*.md
+!README.md

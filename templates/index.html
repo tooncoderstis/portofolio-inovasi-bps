@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.title }} — Tiga Inovasi untuk Statistik Sektoral{% endblock %}
+
+{% block content %}
+{% set inovasi = get_section(path="inovasi/_index.md") %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Portofolio Inovasi · {{ config.extra.instansi }}</p>
+      <h1 class="display">Tiga inovasi untuk data statistik yang <em>lebih bermakna.</em></h1>
+      <p class="lead">Simdasi KCDA, DatVisualizer, dan PSS Bengkulu Tengah lahir dari kebutuhan nyata pembinaan statistik sektoral: data yang tertata, tersaji, dan terus tumbuh bersama kapasitas perangkat daerah.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/inovasi/">Jelajahi inovasi <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#benang-merah">Mengapa ketiganya terhubung</a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>3</dt><dd>Inovasi digital</dd></div>
+        <div><dt>10</dt><dd>Tampilan terdokumentasi</dd></div>
+        <div><dt>1</dt><dd>Ekosistem pembinaan</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero-deck" aria-label="Cuplikan tampilan ketiga inovasi">
+      {% for p in inovasi.pages %}
+      <a class="deck-card deck-{{ loop.index }}" href="{{ p.path }}" data-accent="{{ p.extra.accent }}" aria-label="Lihat detail {{ p.title }}">
+        <span class="deck-tag"><span class="deck-num">{{ p.extra.number }}</span>{{ p.title }}</span>
+        <span class="frame frame-deck">
+          <span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>{{ p.extra.app_label }}</span></span>
+          <img src="/{{ p.extra.primary_image }}" alt="{{ p.extra.primary_alt }}" width="1600" height="900" loading="{% if loop.first %}eager{% else %}lazy{% endif %}" decoding="async">
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    {% for _ in range(end=2) %}
+    <span>KCDA satu pintu</span><span>✦</span><span>Google Spreadsheet</span><span>✦</span><span>Dashboard dinamis</span><span>✦</span><span>Ekspor CSV · Excel · JSON</span><span>✦</span><span>Akses API</span><span>✦</span><span>AI scaffolding</span><span>✦</span><span>Page editor</span><span>✦</span><span>E-learning mandiri</span><span>✦</span><span>Kuis evaluasi</span><span>✦</span><span>GSBPM</span><span>✦</span><span>Bukti dukung terpantau</span><span>✦</span>
+    {% endfor %}
+  </div>
+</div>
+
+<section class="section section-innovations" id="inovasi">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">Tiga inovasi</p>
+      <h2 class="h2">Satu ekosistem, tiga peran yang saling melengkapi.</h2>
+      <p class="section-lead">Dari menyiapkan bahan penyusunan, menyajikan data untuk publik, hingga memastikan kapasitas dan bukti dukung pembinaan tetap terjaga.</p>
+    </header>
+
+    <div class="inovasi-grid">
+      {% for p in inovasi.pages %}
+      <article class="inovasi-card" data-accent="{{ p.extra.accent }}">
+        <a class="card-media frame" href="{{ p.path }}" tabindex="-1" aria-hidden="true">
+          <span class="frame-bar"><i></i><i></i><i></i><span>{{ p.extra.app_label }}</span></span>
+          <img src="/{{ p.extra.primary_image }}" alt="" width="1600" height="900" loading="lazy" decoding="async">
+        </a>
+        <div class="card-top">
+          <span class="card-num">{{ p.extra.number }}</span>
+          <span class="card-kicker">{{ p.extra.kicker }}</span>
+        </div>
+        <h3 class="card-title"><a class="card-link" href="{{ p.path }}">{{ p.title }}</a></h3>
+        <p class="card-tagline">{{ p.extra.card_tagline }}</p>
+        <ul class="card-points">
+          {% for h in p.extra.highlights %}
+          <li>{{ h }}</li>
+          {% endfor %}
+        </ul>
+        <div class="card-foot">
+          <a class="card-more" href="{{ p.path }}">Lihat detail <span aria-hidden="true">→</span></a>
+          <a class="card-external" href="{{ p.extra.app_url }}" target="_blank" rel="noopener">Buka aplikasi <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-thread" id="benang-merah">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">Benang merah</p>
+      <h2 class="h2">Tiga persoalan berbeda, satu arah yang sama.</h2>
+    </header>
+
+    <div class="thread-grid">
+      <article class="thread-card" data-accent="amber">
+        <span class="thread-num">01</span>
+        <h3>Data yang tertata</h3>
+        <p><strong>Simdasi KCDA</strong> memastikan penulis memiliki satu sumber data, narasi, dan sumber yang terdokumentasi — lebih mudah dibandingkan antar periode dan siap diotomasi.</p>
+        <a href="/inovasi/simdasi-kcda/">Pelajari Simdasi KCDA <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="thread-card" data-accent="orange">
+        <span class="thread-num">02</span>
+        <h3>Data yang tersaji &amp; terhubung</h3>
+        <p><strong>DatVisualizer</strong> mengubah spreadsheet OPD menjadi dashboard dinamis yang dapat diunduh dalam berbagai format dan diakses sistem lain lewat API.</p>
+        <a href="/inovasi/datvisualizer/">Pelajari DatVisualizer <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="thread-card" data-accent="teal">
+        <span class="thread-num">03</span>
+        <h3>Kapasitas &amp; bukti yang terjaga</h3>
+        <p><strong>PSS Bengkulu Tengah</strong> membekali OPD lewat pembelajaran mandiri, sekaligus mendokumentasikan tahapan GSBPM dan bukti dukung kegiatan statistik.</p>
+        <a href="/inovasi/pss-bengkulu-tengah/">Pelajari PSS Bengkulu Tengah <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-cta">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <p class="eyebrow eyebrow-light">Ringkasan cepat</p>
+        <h2 class="h2">Ingin melihat ketiganya sekilas?</h2>
+        <p>Halaman ringkasan menyajikan tiga inovasi dalam kartu-kartu ringkas. Klik kartunya untuk masuk ke detail.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="/inovasi/">Buka ringkasan inovasi <span aria-hidden="true">→</span></a>
+        <a class="btn btn-outline-light" href="#top">Kembali ke atas</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
