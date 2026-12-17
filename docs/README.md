@@ -9,6 +9,7 @@ Indeks dokumen proyek Portofolio Inovasi BPS Bengkulu Tengah.
 | [`../CHANGELOG.md`](../CHANGELOG.md) | Riwayat rilis (Keep a Changelog + SemVer) |
 | [`adr/README.md`](adr/README.md) | Daftar keputusan arsitektur (ADR) |
 | [`runbooks/deploy.md`](runbooks/deploy.md) | Prosedur build lokal, push GHCR, deploy EasyPanel via MCP |
+| [`handoff.md`](handoff.md) | Serah terima: tahap selesai, sisa pekerjaan opsional, kondisi terakhir |
 
 ## Struktur singkat
 

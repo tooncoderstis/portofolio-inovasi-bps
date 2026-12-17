@@ -30,7 +30,15 @@ Portofolio 5 halaman untuk 3 inovasi BPS Bengkulu Tengah (Simdasi KCDA, DatVisua
 - Zola 0.23.6 lokal di `.tools/zola/zola.exe`; Rust 1.100.1 lokal di `~/.cargo/bin`. PC lokal tanpa MSVC build tools: build memakai `rust-lld` + Windows SDK hasil `xwin splat` (`.tools/xwin-sdk`) lewat `. .tools/env.ps1` (lokal, tidak di-commit).
 
 ## Yang belum selesai / menunggu
-Tidak ada item wajib. Opsional: jadikan paket GHCR public (butuh classic PAT dengan scope `write:packages`/`delete:packages`), dan tinjau PR Dependabot (beberapa gagal karena versi mayor `actions/checkout`/`tokio-tungstenite` belum cocok).
+Tidak ada item wajib — development sesi ini dihentikan. Detail lengkap ada di [`docs/handoff.md`](docs/handoff.md).
+
+| Item | Status | Catatan |
+|---|---|---|
+| Jadikan paket GHCR public | ⬜ | Butuh classic PAT (`write:packages`/`delete:packages`); saat ini private + kredensial registry di service EasyPanel |
+| Tinjau PR Dependabot | ⬜ | Beberapa PR gagal karena bump mayor `actions/checkout` dan dependensi Cargo tertentu |
+| Rotasi kredensial registry GHCR | ⬜ | Bila token read:packages dicabut/diganti |
+| Project EasyPanel terpisah `m-inovasi-bps` | ⬜ | Kuota project penuh; service berada di project `m` (ADR 0003) |
+| Pindah tag deploy ke `latest` | ⬜ | Deploy awal memakai tag immutable `0.1.0`; `latest` sudah di-push |
 
 ## Cara menjalankan & menguji
 ```sh
@@ -45,4 +53,4 @@ cargo run                           # server lokal di http://127.0.0.1:8080
 `.\deploy\build-push.ps1 -Image ghcr.io/tooncoderstis/portofolio-inovasi-bps -Tag 0.1.0 -Push -AlsoLatest` → deploy via MCP EasyPanel (`m`/`inovasi-bps`). Detail: [`docs/runbooks/deploy.md`](docs/runbooks/deploy.md).
 
 ## Referensi cepat
-- PRD: `PRD.md` · Changelog: `CHANGELOG.md` · ADR: `docs/adr/README.md` · Runbook: `docs/runbooks/deploy.md`
+- PRD: `PRD.md` · Changelog: `CHANGELOG.md` · ADR: `docs/adr/README.md` · Runbook: `docs/runbooks/deploy.md` · Handoff: `docs/handoff.md`
